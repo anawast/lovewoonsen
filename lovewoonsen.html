@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>พี่นิวรักวุ้นเส้นนนนนนนนนนนนนนนนนนนนนน</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500&family=Itim&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --mymelo-pink: #FFB7CA;
+            --mymelo-dark-pink: #FF85A2;
+            --mymelo-soft-yellow: #FFF5C0;
+            --bg-color: #FFF0F3;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Itim', 'Mitr', sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(#FFD6E0 20%, transparent 20%),
+                              radial-gradient(#FFD6E0 20%, transparent 20%);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* การ์ดหลักดีไซน์ขอบหยักสไตล์ Sanrio */
+        .container {
+            background: #FFF9FA;
+            border: 4px dashed var(--mymelo-pink);
+            border-radius: 30px;
+            padding: 30px 20px;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(255, 133, 162, 0.2);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ===== [CSS ART] วาดตัวละคร My Melody มินิมอล ===== */
+        .mymelo-avatar {
+            width: 120px;
+            height: 100px;
+            margin: 0 auto 20px auto;
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* หน้าขาวๆ */
+        .melo-face {
+            width: 85px;
+            height: 65px;
+            background: #FFF;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 5px;
+            left: 17px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            z-index: 2;
+        }
+
+        /* หมวกสีชมพูครอบหัว */
+        .melo-hood {
+            width: 105px;
+            height: 85px;
+            background: var(--mymelo-dark-pink);
+            border-radius: 50% 50% 45% 45%;
+            position: absolute;
+            bottom: 0;
+            left: 7px;
+            z-index: 1;
+        }
+
+        /* หูซ้าย (ตั้ง) */
+        .ear-left {
+            width: 28px;
+            height: 65px;
+            background: var(--mymelo-dark-pink);
+            border-radius: 50% 50% 0 0;
+            position: absolute;
+            top: -35px;
+            left: 20px;
+            transform: rotate(-10deg);
+            z-index: 1;
+        }
+
+        /* หูขวา (พับน่ารักๆ) */
+        .ear-right {
+            width: 28px;
+            height: 65px;
+            background: var(--mymelo-dark-pink);
+            border-radius: 50% 50% 0 0;
+            position: absolute;
+            top: -30px;
+            right: 22px;
+            transform: rotate(45deg);
+            transform-origin: bottom center;
+            z-index: 1;
+        }
+
+        /* โบว์สีเหลือง/ครีม อันเป็นเอกลักษณ์ */
+        .melo-bow {
+            width: 22px;
+            height: 22px;
+            background: var(--mymelo-soft-yellow);
+            border-radius: 50%;
+            position: absolute;
+            top: 25px;
+            left: 12px;
+            z-index: 3;
+        }
+        .melo-bow::before, .melo-bow::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: var(--mymelo-soft-yellow);
+            border-radius: 50%;
+            top: 3px;
+        }
+        .melo-bow::before { left: -10px; }
+        .melo-bow::after { right: -10px; }
+
+        /* ตาและจมูก */
+        .eye {
+            width: 6px;
+            height: 8px;
+            background: #333;
+            border-radius: 50%;
+            position: absolute;
+            top: 28px;
+        }
+        .eye-left { left: 25px; }
+        .eye-right { right: 25px; }
+        .nose {
+            width: 8px;
+            height: 6px;
+            background: #FFD43F;
+            border-radius: 50%;
+            position: absolute;
+            top: 34px;
+            left: 39px;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* หัวข้อและข้อความ */
+        h1 {
+            color: var(--mymelo-dark-pink);
+            font-size: 2rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0px var(--mymelo-soft-yellow);
+        }
+
+        p {
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        /* ซองจดหมาย */
+        .envelope-wrapper {
+            margin: 15px auto;
+            cursor: pointer;
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+        .envelope-wrapper:hover {
+            transform: scale(1.05);
+        }
+        .envelope {
+            font-size: 70px;
+            line-height: 1;
+        }
+        
+        .letter-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+            background: #FFF;
+            border: 3px dashed var(--mymelo-pink);
+            border-radius: 20px;
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        .letter-content.open {
+            max-height: 400px;
+            padding: 25px 20px;
+            margin-top: 15px;
+        }
+
+        /* ปุ่มตอบคำถาม */
+        .question-zone {
+            margin-top: 25px;
+        }
+        .question-zone h3 {
+            color: #444;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            min-height: 70px;
+            margin-top: 10px;
+        }
+        .btn {
+            font-family: 'Itim', sans-serif;
+            font-size: 1.3rem;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        #btn-yes {
+            background-color: var(--mymelo-dark-pink);
+            color: white;
+        }
+        #btn-yes:hover {
+            background-color: #ff5c81;
+            transform: scale(1.1);
+        }
+        #btn-no {
+            background-color: #FFF;
+            color: #888;
+            border: 2px solid #DDD;
+            position: absolute;
+        }
+
+        /* เอฟเฟกต์หัวใจตก */
+        .heart-fall {
+            position: fixed;
+            top: -10%;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        @media (max-width: 400px) {
+            h1 { font-size: 1.7rem; }
+            p { font-size: 1rem; }
+            .btn { font-size: 1.1rem; padding: 8px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- ตัวละคร My Melody ที่วาดด้วย CSS ดุ๊กดิ๊กอยู่ด้านบน -->
+        <div class="mymelo-avatar">
+            <div class="ear-left"></div>
+            <div class="ear-right"></div>
+            <div class="melo-hood"></div>
+            <div class="melo-face">
+                <div class="eye eye-left"></div>
+                <div class="eye eye-right"></div>
+                <div class="nose"></div>
+            </div>
+            <div class="melo-bow"></div>
+        </div>
+        
+        <h1>รักวุ้นเส้นน่าาาาาาาาาาาาาาาา</h1>
+        <p>มีอารายจาบอกกกกก เเฟนเปิดจดหมายสิ้้ 💌</p>
+
+        <!-- โซนจดหมายซ่อนข้อความ -->
+        <div class="envelope-wrapper" onclick="toggleLetter()">
+            <div class="envelope" id="env-icon">✉️</div>
+            <div class="letter-content" id="letter">
+                🐰🎀 อะจ๊ะเอ๋ตัวเอง กดเเบบนี้มีใจเเน่ๆ! <br>
+                💖 เค้ารักวุ้นเส้นมากๆน่าาาา รักที่ฉุด <br>
+               เเล้ววุ้นเส้นเค้าพี่นิวม้ายยยยยย <br>
+                 เเฟนอยู่กับเค้าไปนานๆเลยน่าาาาาาาาา 🍓✨
+            </div>
+        </div>
+
+        <!-- โซนคำถามชวนยิ้ม -->
+        <div class="question-zone">
+            <h3>แล้ววุ้นเส้นรักพี่นิวมั้ยยยย? 🥺</h3>
+            <div class="btn-group" id="btn-container">
+                <button class="btn" id="btn-yes" onclick="sayYes()">ร้ากกกกก 💕</button>
+                <button class="btn" id="btn-no" onmouseover="moveNoButton()" onclick="moveNoButton()">ไม่รักโว้ย</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleLetter() {
+            const letter = document.getElementById('letter');
+            const envIcon = document.getElementById('env-icon');
+            letter.classList.toggle('open');
+            envIcon.innerText = letter.classList.contains('open') ? '📂' : '✉️';
+        }
+
+        function sayYes() {
+            alert('เค้าก็รักวุ้นเส้นมากที่สุดในโลกกกกกกก 💖🐰🎀');
+            for (let i = 0; i < 60; i++) {
+                setTimeout(createHeart, i * 70);
+            }
+        }
+
+        function moveNoButton() {
+            const btnNo = document.getElementById('btn-no');
+            const container = document.getElementById('btn-container');
+            
+            const maxWidth = container.clientWidth - btnNo.clientWidth;
+            const maxHeight = 140; 
+            
+            const randomX = Math.floor(Math.random() * maxWidth) - (maxWidth/2);
+            const randomY = Math.floor(Math.random() * maxHeight) - 20;
+            
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-fall');
+            
+            // ใช้ความน่ารักของอิโมจิธีมชมพู-ขาวทดแทนรูปภาพเพื่อความเสถียร
+            const icons = ['💗', '💖', '🌸', '🎀', '🍓', '💕', '🐰'];
+            heart.innerText = icons[Math.floor(Math.random() * icons.length)];
+            heart.style.fontSize = Math.random() * 22 + 18 + "px";
+            
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 3 + 2 + "s"; 
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+
+        setInterval(createHeart, 600);
+    </script>
+</body>
+</html>
